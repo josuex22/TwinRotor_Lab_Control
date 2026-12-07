@@ -151,3 +151,4 @@ Los procedimientos experimentales, las condiciones de evaluación y las limitaci
 ## Enlaces del proyecto
 
 - [Bitácora del proyecto en Milanote](https://app.milanote.com/1WZKJH1k6Srp8k/pide10?p=OuSfhqFhMAW)
+- [Video demostrativo del funcionamiento del Twin-Rotor](https://youtu.be/B6hvP8yECq0)
