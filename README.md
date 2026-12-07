@@ -6,7 +6,11 @@ Este proyecto consiste en el diseño, modelado, construcción e implementación 
 
 La planta está compuesta por una barra pivotada con dos motores brushless ubicados en sus extremos. El movimiento angular de la barra se controla mediante la diferencia de empuje generada por ambos motores.
 
-Se realizó la identificación experimental de la planta mediante MATLAB y, a partir del modelo obtenido, se diseñó y sintonizó un controlador PID. El controlador fue implementado en un ESP32, utilizando un sensor MPU6050 para la medición angular y una Raspberry Pi para la interfaz gráfica, la configuración de parámetros y el registro de datos experimentales.
+Se realizó la identificación experimental de la planta mediante MATLAB para obtener un modelo matemático que representara su comportamiento dinámico. Durante las pruebas se identificaron diversas asimetrías, diferencias de empuje entre los motores, efectos de fricción en el pivote y esfuerzos producidos por el cableado, cuya influencia variaba según la posición angular y el sentido de movimiento de la barra.
+
+Debido a estas características, la sintonización del controlador PID requirió un proceso iterativo de simulación, análisis de datos experimentales y pruebas sobre la planta física, con el apoyo de herramientas de inteligencia artificial. Este proceso permitió ajustar las ganancias del controlador e incorporar mecanismos de compensación de fricción, feedforward, integración condicional y anti-windup.
+
+El controlador fue implementado en un ESP32, utilizando un sensor MPU6050 para la medición angular y una Raspberry Pi para la interfaz gráfica, la configuración de parámetros y el registro de datos experimentales.
 
 El funcionamiento del sistema se evaluó mediante pruebas en lazo abierto, seguimiento de referencias angulares y rechazo de perturbaciones externas.
 
