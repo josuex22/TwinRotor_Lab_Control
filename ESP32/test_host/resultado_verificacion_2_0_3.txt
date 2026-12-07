@@ -1,0 +1,35 @@
+﻿Verificacion en el PC del firmware P03B-ID 2.0.3 (2026-11-27 23:02)
+control_r2.h identico al del 2.0.2 (SHA256): 
+True
+
+== test_actuador ==
+(1) equivalencia con 2.0.2: 47864180 configuraciones
+(2) 13077288 configuraciones, 5006610 validas: PWM dentro de [pmin_i, pmax_i]
+(3) 2.0.2: u en [-16, 20]
+(3) 2.0.3: u en [-20, 20]; u=-20 -> PWM 1071/1158; u=+20 -> PWM 1111/1118
+(3) bases 1091/1138 con tope 1150/1150: u en [-12, 20]
+(4) arranque         -> valido, u en [-14, 20]
+(4) PMAX 1150 1158   -> valido, u en [-14, 20]
+(4) BASE 1091 1138   -> valido, u en [-20, 20]
+(4) PMIN 1071 1065   -> valido, u en [-20, 20]
+(4) BASE 1087 1134   -> valido, u en [-16, 20]
+(4) PMAX 1150 1150   -> valido, u en [-16, 20]
+(5) PMAX y RAMPA: bordes comprobados
+(6) lazo cerrado 2e6 pasos: saturada 1647256, antiwindup 1639638, IC 95076
+VERIFICACION SUPERADA (0 fallos)
+exit 0
+
+== test_control_r2 (vectores_r2.csv, regresion 2.0.1/2.0.2) ==
+Muestras: 38500 | max|du| = 6.213e-004 us | max|dI| = 6.213e-004 us | max|dFF| = 6.027e-006 | max|dCF| = 0.000e+000
+Muestras con: antiwindup 2877, IC 3953, CR 0, CF activa 9410
+VERIFICACION SUPERADA
+
+== test_control_r2 (vectores_r2cr.csv) ==
+Muestras: 38500 | max|du| = 1.540e-002 us | max|dI| = 1.540e-002 us | max|dFF| = 6.027e-006 | max|dCF| = 0.000e+000
+Muestras con: antiwindup 2581, IC 3767, CR 5103, CF activa 9580
+VERIFICACION SUPERADA
+
+== test_cfd ==
+(b) tramo -8 real: 1878 muestras | CFD 0: CF activa 13.47%, discrepancias con MATLAB 0 | CFD 1: 22.90%, discrepancias 0
+(c) tabla de verdad: 180 casos, 0 discrepancias con la referencia; 8 casos en que CFD 1 difiere de CFD 0
+VERIFICACION SUPERADA
